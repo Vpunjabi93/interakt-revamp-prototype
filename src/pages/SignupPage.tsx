@@ -10,8 +10,8 @@ import {
   ShieldCheck,
   ShoppingBag,
   Smartphone,
-  Sparkles,
   Users,
+  Zap,
 } from 'lucide-react';
 import {
   BALANCED_LOGOS,
@@ -59,10 +59,10 @@ const INTENT_META: Record<
   solo: {
     label: 'Solo Business (Just Me)',
     shortPill: 'Solo / 1-Person',
-    desc: 'Skip the desktop dashboard. Run Tara (reels & ads) and Ved (24/7 replies) via SOLO App.',
+    desc: 'Skip the desktop dashboard. Run SOLO’s two AI assistants—Tara (reels & ads) and Ved (24/7 replies)—on your phone.',
     primarySso: 'Get SOLO App QR Code',
     previewTitle: 'SOLO Mobile App — Tara AI & Ved AI',
-    previewSubtitle: '100% smartphone-operated. Zero desktop setup or Meta Business Manager delay.',
+    previewSubtitle: '100% smartphone-operated. Zero desktop setup or technical portals.',
   },
   tally: {
     label: 'TallyPrime & B2B Accounting',
@@ -76,7 +76,6 @@ const INTENT_META: Record<
 
 export const SignupPage: React.FC<SignupPageProps> = ({
   mode,
-  onModeChange,
   initialIntent,
   selectedPlan,
   onNavigate,
@@ -97,7 +96,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
     setSubmitted(true);
   };
 
-  /* Post-Submit Live Interactive Sandbox Onboarding Screen (Demonstrates P0 OTP Fallback Fix!) */
+  /* Post-Submit Live Interactive Sandbox Onboarding Screen */
   if (submitted) {
     return (
       <div className="min-h-[82vh] bg-slate-50 py-12 px-4 sm:px-6 flex items-center justify-center">
@@ -105,39 +104,39 @@ export const SignupPage: React.FC<SignupPageProps> = ({
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-brand-800">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              Workspace Created · Live Sandbox Active
+              Workspace Created · Live Sandbox Ready
             </span>
-            <span className="text-xs font-semibold text-slate-500">
-              Variant: {mode === 'option1' ? 'Option 1 (Intent Router)' : 'Option 2 (Preview-First)'}
-            </span>
+            <span className="text-xs font-semibold text-slate-500">14-Day Free Trial</span>
           </div>
 
           <div className="space-y-2">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950">
-              Welcome, {fullName || 'Founder'} — your Interakt sandbox is ready
+              Welcome, {fullName || 'Founder'} — your Interakt workspace is ready
             </h1>
             <p className="text-sm text-slate-600">
-              Intent configured: <strong>{activeMeta.label}</strong>
-              {selectedPlan ? ` · Selected plan: ${selectedPlan.toUpperCase()}` : ''}. WhatsApp
-              promotional opt-in:{' '}
-              <strong>{whatsappOptIn ? 'Opted in explicitly' : 'Not opted in (DPDP respected)'}</strong>.
+              Workspace pre-configured for: <strong>{activeMeta.label}</strong>
+              {selectedPlan ? ` · Plan: ${selectedPlan.toUpperCase()}` : ''}. WhatsApp setup tips:{' '}
+              <strong>
+                {whatsappOptIn ? 'Subscribed' : 'Not subscribed (you can opt in anytime)'}
+              </strong>
+              .
             </p>
           </div>
 
-          {/* Demonstrates P0 Bug Fix: Deferred Phone Verification with Automatic SMS + Email Fallback */}
+          {/* Guided In-App Phone Verification with Automatic SMS + Email Fallback */}
           <div className="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="text-xs font-bold uppercase tracking-wider text-brand-800">
-                P0 OTP Drop-Off Fix · Resilient In-App Verification
+                Connect Your WhatsApp Number When Ready
               </div>
               <span className="rounded bg-emerald-100 text-brand-900 px-2 py-0.5 text-[10px] font-bold">
-                No Dead-End Gate
+                Explore Sandbox First
               </span>
             </div>
             <p className="text-xs text-slate-600">
-              Because we moved phone verification inside the sandbox, you can already explore live
-              workflows. When ready to connect WhatsApp, choose your verification channel (automatic
-              fallback if WhatsApp OTP delays &gt;15s):
+              Your workspace is already unlocked so you can test workflows immediately. When you
+              are ready to connect your business number, pick how you want to verify (we
+              automatically switch to SMS if WhatsApp takes more than 15 seconds):
             </p>
             <div className="flex flex-wrap gap-2">
               {(
@@ -160,13 +159,14 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                 </button>
               ))}
             </div>
-            <div className="text-xs text-emerald-800 font-medium">
+            <div className="text-xs text-emerald-800 font-medium flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               {otpFallbackMode === 'wa' &&
-                '✓ Ready to dispatch WhatsApp OTP — auto-switches to SMS if undelivered in 15s.'}
+                'Ready to send WhatsApp verification code — auto-switches to SMS if delayed over 15s.'}
               {otpFallbackMode === 'sms' &&
-                '✓ SMS OTP fallback activated — works even on numbers without active WhatsApp.'}
+                'SMS verification selected — works even on business numbers without active WhatsApp.'}
               {otpFallbackMode === 'email' &&
-                `✓ Instant verification magic link queued to ${workEmail || 'your work email'}.`}
+                `Instant verification link queued to ${workEmail || 'your work email'}.`}
             </div>
           </div>
 
@@ -175,7 +175,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
               onClick={() => setSubmitted(false)}
               className="text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
             >
-              ← Test Other Signup Variant
+              ← Edit Setup Choice
             </button>
             <button
               onClick={() => onNavigate('home')}
@@ -243,7 +243,9 @@ export const SignupPage: React.FC<SignupPageProps> = ({
             <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-2.5">
               <div className="text-[10px] text-brand-800 font-semibold">Zoho Synced</div>
               <div className="font-bold text-slate-900 mt-0.5">Deal Won</div>
-              <div className="text-emerald-700 font-bold">Paid ✓</div>
+              <div className="text-emerald-700 font-bold inline-flex items-center gap-1">
+                <Check className="w-3 h-3" /> Paid
+              </div>
             </div>
           </div>
         </div>
@@ -287,8 +289,8 @@ export const SignupPage: React.FC<SignupPageProps> = ({
             <div className="text-[10px] font-bold text-slate-400 uppercase">Shopify Trigger</div>
             <div className="font-bold text-slate-900">Order #4821</div>
             <div className="text-slate-600">₹1,499 · COD</div>
-            <span className="inline-block rounded bg-emerald-100 text-brand-900 px-2 py-0.5 text-[10px] font-bold">
-              ✓ Auto-Verified
+            <span className="inline-flex items-center gap-1 rounded bg-emerald-100 text-brand-900 px-2 py-0.5 text-[10px] font-bold">
+              <Check className="w-3 h-3" /> Auto-Verified
             </span>
           </div>
           <div className="sm:col-span-7 rounded-xl bg-[#EFEAE2] border border-slate-300 p-2.5 text-xs">
@@ -297,10 +299,12 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                 "Hi Priya, confirm COD Order #4821 or switch to Razorpay UPI to save ₹50."
               </p>
               <div className="grid grid-cols-2 gap-1.5 text-[10px] font-bold text-center">
-                <span className="rounded bg-emerald-50 border border-emerald-200 text-brand-900 py-1">
-                  ✓ Confirm COD
+                <span className="rounded bg-emerald-50 border border-emerald-200 text-brand-900 py-1 inline-flex items-center justify-center gap-1">
+                  <Check className="w-3 h-3" /> Confirm COD
                 </span>
-                <span className="rounded bg-brand-800 text-white py-1">⚡ Pay ₹1,449 UPI</span>
+                <span className="rounded bg-brand-800 text-white py-1 inline-flex items-center justify-center gap-1">
+                  <Zap className="w-3 h-3" /> Pay ₹1,449 UPI
+                </span>
               </div>
             </div>
           </div>
@@ -312,30 +316,6 @@ export const SignupPage: React.FC<SignupPageProps> = ({
   return (
     <div className="min-h-[85vh] bg-slate-50 py-10 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto space-y-6">
-        {/* Contextual Variant Banner for Interviewers */}
-        <div className="rounded-xl bg-white border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-slate-700">
-            <Sparkles className="w-4 h-4 text-brand-800" />
-            <span>
-              Viewing{' '}
-              <strong className="text-slate-950">
-                {mode === 'option1'
-                  ? 'Signup Option 1: Split-Screen Intent-First Router'
-                  : 'Signup Option 2: Preview-First Progressive Flow'}
-              </strong>{' '}
-              — zero App Store exit leaks, single same-tab URL, unchecked DPDP opt-in, P0 OTP
-              deferred with SMS/Email fallback.
-            </span>
-          </div>
-          <button
-            onClick={() => onModeChange(mode === 'option1' ? 'option2' : 'option1')}
-            className="font-bold text-brand-800 hover:underline cursor-pointer"
-          >
-            Switch to {mode === 'option1' ? 'Option 2 (Preview-First)' : 'Option 1 (Intent Router)'}{' '}
-            →
-          </button>
-        </div>
-
         {/* Main Split-Screen Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: Proof + Dynamic Product Visual + Expectations */}
@@ -440,13 +420,13 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                 </div>
               </div>
 
-              {/* Intent Selector: Option 1 uses Full Descriptive Tiles; Option 2 uses Compact Segmented Pills */}
+              {/* Intent Selector: Option 1 uses Full Descriptive Tiles (All 4 Intents); Option 2 uses Compact Segmented Pills */}
               {mode === 'option1' ? (
                 <div className="space-y-2.5">
                   <div className="text-sm font-display font-bold text-slate-900">
                     What are you setting up today?
                   </div>
-                  {(['shopify', 'sales', 'solo'] as SignupIntent[]).map((key) => {
+                  {(['shopify', 'sales', 'solo', 'tally'] as SignupIntent[]).map((key) => {
                     const item = INTENT_META[key];
                     const active = intent === key;
                     return (
@@ -454,7 +434,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                         type="button"
                         key={key}
                         onClick={() => setIntent(key)}
-                        className={`w-full text-left rounded-xl border p-3.5 transition cursor-pointer ${
+                        className={`w-full text-left rounded-xl border p-3 transition cursor-pointer ${
                           active
                             ? 'bg-emerald-50/70 border-brand-800 ring-1 ring-brand-800'
                             : 'bg-white border-slate-200 hover:border-slate-300'
@@ -463,7 +443,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-display font-bold text-sm text-slate-950 flex items-center gap-2">
                             <span
-                              className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                                 active ? 'border-brand-800 bg-brand-800 text-white' : 'border-slate-300'
                               }`}
                             >
@@ -473,7 +453,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                           </span>
                           {active && (
                             <span className="rounded bg-brand-800 text-white px-2 py-0.5 text-[10px] font-bold">
-                              Active
+                              Selected
                             </span>
                           )}
                         </div>
@@ -634,8 +614,8 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                         className="mt-0.5 w-4 h-4 rounded border-2 border-black text-[#05A68B] focus:ring-[#05A68B]"
                       />
                       <span>
-                        Send optional setup guides and product tips via WhatsApp (unchecked by
-                        default for DPDP compliance)
+                        Send me optional setup guides and product tips via WhatsApp (optional —
+                        unsubscribe anytime)
                       </span>
                     </label>
 
@@ -653,21 +633,17 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                     </div>
                   </form>
 
-                  {/* Secondary Bottom Links: TallyPrime + 10+ Seat Enterprise Fast-Track */}
+                  {/* Secondary Bottom Link: 10+ Seat Team Fast-Track */}
                   <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => setIntent('tally')}
-                      className="font-semibold text-slate-700 hover:text-brand-800 underline cursor-pointer"
-                    >
-                      Using TallyPrime? Sign up with Tally
-                    </button>
+                    <span className="text-slate-500">
+                      10+ support agents or 250K+ monthly messages?
+                    </span>
                     <button
                       type="button"
                       onClick={() => onOpenDemo('Signup 10+ Seat Team Demo')}
                       className="font-semibold text-brand-800 hover:underline cursor-pointer"
                     >
-                      Team of 10+? Book a 15-min Demo →
+                      Book a 15-min Custom Demo →
                     </button>
                   </div>
                 </>

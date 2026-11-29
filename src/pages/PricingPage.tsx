@@ -4,11 +4,13 @@ import {
   ArrowRight,
   Bot,
   Check,
+  CheckCircle2,
   ChevronDown,
   Globe,
   Kanban,
   Layers,
   Smartphone,
+  Sparkles,
 } from 'lucide-react';
 import {
   CURRENCY_CONFIG,
@@ -77,12 +79,24 @@ export const PricingPage: React.FC<PricingPageProps> = ({
   onOpenDemo,
 }) => {
   const [tab, setTab] = useState<ProductTab>('core');
-  const [cadence, setCadence] = useState<Cadence>('yearly');
+  const [cadence, setCadence] = useState<Cadence>('monthly');
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
 
   const discountMult = cadence === 'yearly' ? 0.8 : cadence === 'quarterly' ? 0.92 : 1;
   const growthPrice = Math.round(2799 * discountMult);
   const advancedPrice = Math.round(3799 * discountMult);
+  const cadenceSubtext =
+    cadence === 'yearly'
+      ? 'Billed annually · ₹2,799/mo billed monthly'
+      : cadence === 'quarterly'
+      ? 'Billed quarterly · ₹2,799/mo billed monthly'
+      : 'Billed monthly · save 20% on yearly';
+  const advCadenceSubtext =
+    cadence === 'yearly'
+      ? 'Billed annually · ₹3,799/mo billed monthly'
+      : cadence === 'quarterly'
+      ? 'Billed quarterly · ₹3,799/mo billed monthly'
+      : 'Billed monthly · save 20% on yearly';
 
   const toggleAcc = (id: string) => {
     setOpenAccordions((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -128,7 +142,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 icon: Bot,
                 title: 'AI Smart Agents (Add-on)',
                 price: '~₹3,000/mo',
-                sub: 'Catalog-grounded autonomous replies',
+                sub: 'AI trained on your live store catalog',
               },
               {
                 id: 'mobile' as ProductTab,
@@ -237,6 +251,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                     {formatMoney(3499, currency)}
                     <span className="text-sm font-medium text-slate-500"> / quarter</span>
                   </div>
+                  <div className="text-[11px] text-slate-500 mt-1">
+                    Billed quarterly only (~{formatMoney(1166, currency)}/mo effective)
+                  </div>
                   <div className="mt-2 rounded-lg bg-amber-50 border border-amber-200 p-2 text-[11px] text-amber-900">
                     Note: Monthly ₹999 tier is restricted to Instagram DM only.
                   </div>
@@ -245,7 +262,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
-                      <strong>Unlimited owner roles</strong> (1 channel: WhatsApp OR Instagram)
+                      <strong>Admin/owner logins only</strong> (1 channel: WhatsApp OR Instagram —
+                      upgrade to Growth for unlimited support agents)
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -283,8 +301,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                     {formatMoney(growthPrice, currency)}
                     <span className="text-sm font-medium text-slate-500"> / mo</span>
                   </div>
-                  <div className="mt-2 rounded-lg bg-emerald-50 border border-emerald-200 p-2 text-[11px] font-semibold text-brand-900">
-                    ★ Unlimited Support Inbox Agents included at ₹0 extra
+                  <div className="text-[11px] text-slate-500 mt-1">{cadenceSubtext}</div>
+                  <div className="mt-2 rounded-lg bg-emerald-50 border border-emerald-200 p-2 text-[11px] font-semibold text-brand-900 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    Unlimited Support Inbox Agents included at ₹0 extra
                   </div>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-700 pt-2">
@@ -329,6 +349,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                     {formatMoney(advancedPrice, currency)}
                     <span className="text-sm font-medium text-slate-500"> / mo</span>
                   </div>
+                  <div className="text-[11px] text-slate-500 mt-1">{advCadenceSubtext}</div>
                   <div className="mt-2 text-[11px] font-medium text-slate-600">
                     Unlimited support agents + 600 req/min webhooks
                   </div>
@@ -372,8 +393,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 </div>
                 <div>
                   <div className="font-display text-3xl font-extrabold">Custom</div>
-                  <div className="mt-2 rounded-lg bg-emerald-500/15 border border-emerald-400/30 p-2 text-[11px] font-semibold text-emerald-300">
-                    ★ 0% Meta Template Markup (Direct Billing)
+                  <div className="mt-2 rounded-lg bg-emerald-500/15 border border-emerald-400/30 p-2 text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    0% Meta Template Markup (Direct Billing)
                   </div>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300 pt-2">
@@ -419,10 +441,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {tab === 'crm'
-                  ? 'Add seat-based visual Kanban deal pipelines, automated follow-up alerts, and bidirectional Zoho/HubSpot/LeadSquared sync on top of any Core Interakt plan.'
+                  ? 'Add seat-based visual Kanban deal pipelines, automated follow-up alerts, and bidirectional Zoho, HubSpot, and LeadSquared sync on top of any Core Interakt plan.'
                   : tab === 'ai'
-                  ? 'Deploy catalog-grounded AI agents that answer sizing, stock, and order-tracking questions 24/7 with seamless human escalation.'
-                  : 'Skip desktop dashboards completely. SOLO puts Tara (reels & ads) and Ved (24/7 DM replies) on your phone, while MyCallGenie answers missed phone calls with AI voice + instant WhatsApp booking links.'}
+                  ? 'Deploy AI chat agents trained on your live store catalog to answer sizing, stock, and order-tracking questions 24/7 with instant human handoff.'
+                  : 'Skip desktop dashboards completely. SOLO puts its two built-in AI assistants—Tara (reels & Meta ads) and Ved (24/7 DM replies)—on your phone, while MyCallGenie answers missed phone calls with AI voice + instant WhatsApp booking links.'}
               </p>
             </div>
             <button
@@ -521,7 +543,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               <tbody className="divide-y divide-slate-100">
                 <tr>
                   <td className="p-4 font-medium text-slate-900">Included Support Agents</td>
-                  <td className="p-4 text-slate-600">Unlimited Owner Roles (1 Channel)</td>
+                  <td className="p-4 text-slate-600">Admin logins only (1 Channel)</td>
                   <td className="p-4 font-bold text-brand-800">Unlimited (₹0)</td>
                   <td className="p-4 font-bold text-brand-800">Unlimited (₹0)</td>
                   <td className="p-4 font-semibold text-slate-900">Unlimited Custom</td>
@@ -536,23 +558,23 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 <tr>
                   <td className="p-4 font-medium text-slate-900">Shopify, Woo & TallyPrime</td>
                   <td className="p-4 text-slate-400">—</td>
-                  <td className="p-4 font-semibold text-emerald-700">✓ Full 1-Click</td>
-                  <td className="p-4 font-semibold text-emerald-700">✓ Full 1-Click</td>
-                  <td className="p-4 font-semibold text-slate-900">✓ Custom ERP Bridge</td>
+                  <td className="p-4 font-semibold text-emerald-700">Full 1-Click</td>
+                  <td className="p-4 font-semibold text-emerald-700">Full 1-Click</td>
+                  <td className="p-4 font-semibold text-slate-900">Custom ERP Bridge</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-medium text-slate-900">COD Confirmation & Anti-RTO</td>
+                  <td className="p-4 font-medium text-slate-900">COD Confirmation & Return Prevention</td>
                   <td className="p-4 text-slate-400">—</td>
-                  <td className="p-4 font-semibold text-emerald-700">✓ Included</td>
-                  <td className="p-4 font-semibold text-emerald-700">✓ Included</td>
-                  <td className="p-4 font-semibold text-slate-900">✓ Custom Risk Rules</td>
+                  <td className="p-4 font-semibold text-emerald-700">Included</td>
+                  <td className="p-4 font-semibold text-emerald-700">Included</td>
+                  <td className="p-4 font-semibold text-slate-900">Custom Risk Rules</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-slate-900">Agent Auto-Assignment</td>
                   <td className="p-4 text-slate-500">Manual</td>
                   <td className="p-4 text-slate-700">Manual + Rules</td>
-                  <td className="p-4 font-semibold text-brand-800">✓ Round-Robin / Skill</td>
-                  <td className="p-4 font-semibold text-slate-900">✓ Custom Logic</td>
+                  <td className="p-4 font-semibold text-brand-800">Round-Robin / Skill</td>
+                  <td className="p-4 font-semibold text-slate-900">Custom Logic</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-slate-900">India Marketing Rate</td>
@@ -618,7 +640,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
                 Still evaluating Interakt's full ecosystem?
               </h3>
               <p className="text-sm text-slate-600 mt-1">
-                Review our 3x Meta Partner proof, 4 revenue workflows, and 3-door ICP architecture on
+                Review our 3x Meta Partner proof, 4 revenue workflows, and plans by business type on
                 the Homepage.
               </p>
             </div>

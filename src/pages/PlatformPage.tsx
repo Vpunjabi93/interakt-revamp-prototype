@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Kanban,
   Layers,
-  MessageSquare,
   Pause,
   PhoneCall,
   Play,
@@ -147,8 +146,9 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-5 text-xs font-semibold text-brand-800">
-                ✓ Unlimited support inbox agents on Growth & Advanced
+              <div className="px-6 pb-5 text-xs font-semibold text-brand-800 flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                Unlimited support inbox agents on Growth & Advanced
               </div>
             </div>
 
@@ -158,7 +158,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                 <div className="bg-slate-100 p-4 border-b border-slate-200 h-36 flex items-center justify-center">
                   <div className="w-full bg-white rounded-xl border border-slate-200 p-3 text-xs space-y-1.5 shadow-2xs">
                     <div className="flex justify-between font-bold text-slate-900">
-                      <span>Kanban CRM + AI Agents</span>
+                      <span>Sales Pipeline + AI Agents</span>
                       <span className="text-slate-500">Plug & Play</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-1 text-[10px]">
@@ -179,13 +179,14 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                     Sales CRM & AI Smart Agents
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Bolt directly onto any Core plan when you need seat-based deal pipelines or
-                    catalog-grounded autonomous AI chat resolution.
+                    Bolt directly onto any Core plan when you need seat-based deal pipelines or AI
+                    chat agents trained on your live store catalog.
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-5 text-xs font-semibold text-slate-700">
-                ✓ Zero migration — activates inside your existing workspace
+              <div className="px-6 pb-5 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                Zero migration — activates inside your existing workspace
               </div>
             </div>
 
@@ -199,7 +200,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                       <span>Mobile Native</span>
                     </div>
                     <div className="text-[11px] text-slate-300">
-                      Tara & Ved AI (~₹2,000/mo) · Missed-Call Voice AI (₹300–₹600/mo)
+                      Tara & Ved AI Assistants (~₹2,000/mo) · Missed-Call Voice AI (₹300–₹600/mo)
                     </div>
                   </div>
                 </div>
@@ -216,8 +217,9 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-5 text-xs font-semibold text-teal-800">
-                ✓ Direct iOS & Android onboarding · No laptop required
+              <div className="px-6 pb-5 text-xs font-semibold text-teal-800 flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                Direct iOS & Android onboarding · No laptop required
               </div>
             </div>
           </div>
@@ -360,8 +362,8 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                 <div className="font-bold text-brand-800 text-[10px] uppercase">Won / Paid</div>
                 <div className="font-bold text-slate-900">Kunal P.</div>
                 <div className="tabular-nums font-semibold text-brand-900">₹34,000</div>
-                <span className="inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-brand-900">
-                  UPI Paid ✓
+                <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-brand-900 font-semibold">
+                  <CheckCircle2 className="w-2.5 h-2.5" /> UPI Paid
                 </span>
               </div>
             </div>
@@ -395,7 +397,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                   <span className="font-bold text-brand-900 flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5" /> Interakt AI Agent (Live Shopify Sync)
                   </span>
-                  <span className="text-[10px] text-emerald-700 font-semibold">Grounded</span>
+                  <span className="text-[10px] text-emerald-700 font-semibold">Live Catalog Sync</span>
                 </div>
                 <p className="text-slate-800">
                   "Yes, 3 pairs left in stock. Tap below to reserve your pair:"
@@ -410,8 +412,8 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
             </div>
 
             <p className="text-sm text-slate-600 leading-relaxed">
-              Autonomous conversational agents grounded in your live Shopify/WooCommerce catalog,
-              order statuses, and PDF policies — with one-click human handoff for complex cases.
+              24/7 AI chat agents trained directly on your live Shopify or WooCommerce catalog,
+              order statuses, and return policies — with one-click human handoff for complex cases.
             </p>
           </div>
         </div>
@@ -440,6 +442,11 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                 ~₹2,000/mo
               </span>
             </div>
+
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Drop your business link into SOLO on your phone—its two built-in AI assistants handle
+              marketing and customer replies for you:
+            </p>
 
             {/* Dual Smartphone Preview: Tara & Ved */}
             <div className="grid grid-cols-2 gap-3">
@@ -538,8 +545,8 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ onNavigate, onOpenDe
                   <strong>Caller:</strong> "6:30 PM please."
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 pt-1">
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  Instant WhatsApp booking link & clinic location dispatched ✓
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  Instant WhatsApp booking link & clinic location dispatched
                 </div>
               </div>
             </div>

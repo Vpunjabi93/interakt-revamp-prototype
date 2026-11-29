@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
   MessageSquare,
+  MousePointerClick,
   PhoneCall,
   Play,
   RotateCcw,
@@ -54,7 +55,7 @@ const ICP_DOORS = [
     shortLabel: 'Sales & Services',
     tier: 'Advanced + Sales CRM + MyCallGenie',
     title: 'High-Ticket Lead-Gen & Service Teams',
-    body: 'Built for clinics, EdTech counselors, real estate teams, and travel desks. Capture Click-to-WhatsApp leads, catch missed phone calls with MyCallGenie, assign reps automatically, and sync directly with Zoho, HubSpot, and LeadSquared.',
+    body: 'Built for clinics, EdTech counselors, real estate teams, and travel desks. Capture Click-to-WhatsApp leads, catch missed phone calls with MyCallGenie (AI missed-call receptionist), assign reps automatically, and sync directly with Zoho, HubSpot, and LeadSquared.',
     cta: 'Explore Sales & CRM',
     route: 'platform' as PageRoute,
     intent: 'sales' as SignupIntent,
@@ -68,7 +69,7 @@ const ICP_DOORS = [
     shortLabel: 'Solopreneurs (SOLO)',
     tier: 'Standalone iOS & Android · ~₹2,000/mo',
     title: 'Solopreneurs & 1-Person Businesses',
-    body: 'Skip the desktop dashboard and Meta API setup. Drop your business link into SOLO on your phone: Tara drafts your Instagram reels and Meta ads while Ved replies to WhatsApp and Instagram enquiries 24/7.',
+    body: 'Skip the desktop dashboard and technical setup. Drop your business link into SOLO on your phone—its two built-in AI assistants run the show: Tara drafts your Instagram reels and Meta ads, while Ved replies to WhatsApp and Instagram enquiries 24/7.',
     cta: 'Try SOLO on Mobile',
     route: 'signup' as PageRoute,
     intent: 'solo' as SignupIntent,
@@ -83,8 +84,8 @@ const WORKFLOWS = [
     id: 'cod',
     num: '01',
     title: 'Cut COD returns before the parcel leaves your warehouse',
-    body: 'Cash-on-Delivery drives 50% to 60% of Indian D2C orders, and every returned shipment costs ₹350 to ₹900 once forward freight, reverse logistics, and wasted CAC add up. Interakt triggers an automatic WhatsApp confirmation the second a COD order lands in Shopify or WooCommerce—preventing 5 to 8 fake returns a month covers your entire ₹2,799 Growth plan.',
-    roiTag: 'Saving 5–8 fake RTOs/mo pays for Growth',
+    body: 'Cash-on-Delivery drives 50% to 60% of Indian D2C orders, and every returned shipment costs ₹350 to ₹900 once forward freight, reverse logistics, and wasted ad spend add up. Interakt triggers an automatic WhatsApp confirmation the second a COD order lands in Shopify or WooCommerce—preventing 5 to 8 fake returns a month covers your entire ₹2,799 Growth plan.',
+    roiTag: 'Preventing 5–8 returned COD orders/mo pays for Growth',
   },
   {
     id: 'cart',
@@ -105,7 +106,7 @@ const WORKFLOWS = [
     num: '04',
     title: 'Turn Click-to-WhatsApp ads and IG comments into tracked pipelines',
     body: 'Launch Facebook and Instagram Click-to-WhatsApp ads directly from Interakt, auto-reply to Instagram "Price please" comments in DMs, and push qualified prospects straight into Sales CRM, Zoho, HubSpot, or LeadSquared.',
-    roiTag: 'Closed-loop CTWA attribution + 2-way CRM sync',
+    roiTag: 'Track which Meta ads drive real WhatsApp orders + 2-way CRM sync',
   },
 ];
 
@@ -159,15 +160,22 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
             {/* Left 7 Columns: Monumental Living Typography */}
             <div className="lg:col-span-7 space-y-8 relative z-10 lg:pb-16">
-              <h1 className="font-display text-[clamp(2.8rem,5.9vw,5.15rem)] font-black text-black leading-[1.01] tracking-[-0.042em]">
-                Turn WhatsApp chats into{' '}
-                <span
-                  className={`inline-flex items-center gap-2 align-middle rounded-full px-4 sm:px-5 py-1 sm:py-1.5 text-[0.44em] font-extrabold tracking-tight transition-all duration-300 ${
+              <h1 className="font-display text-[clamp(2.55rem,5.2vw,4.65rem)] font-black text-black leading-[1.03] tracking-[-0.04em]">
+                Turn WhatsApp and Instagram chats into{' '}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroOrderState((prev) =>
+                      prev === 'pending' ? 'prepaid' : prev === 'prepaid' ? 'cod' : 'pending'
+                    )
+                  }
+                  title="Click to preview live order states"
+                  className={`inline-flex items-center gap-2 align-middle rounded-full px-4 sm:px-5 py-1 sm:py-1.5 text-[0.44em] font-extrabold tracking-tight transition-all duration-300 cursor-pointer hover:scale-[1.03] ${
                     heroOrderState === 'prepaid'
                       ? 'bg-[#004C3D] text-[#DCFFD3]'
                       : heroOrderState === 'cod'
                       ? 'bg-[#05A68B] text-white'
-                      : 'bg-[#DCFFD3] text-[#004C3D]'
+                      : 'bg-[#DCFFD3] text-[#004C3D] ring-1 ring-[#05A68B]/30'
                   }`}
                 >
                   <span
@@ -178,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {heroOrderState === 'pending' && 'orders'}
                   {heroOrderState === 'cod' && '#4821 COD Verified'}
                   {heroOrderState === 'prepaid' && '#4821 Paid · ₹1,449'}
-                </span>
+                </button>
                 , booked leads, and faster support.
               </h1>
 
@@ -218,6 +226,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Right 5 Columns: UN-BOXED Floating Smartphone + Seam-Breaking Z-Depth Stage */}
             <div className="lg:col-span-5 relative lg:-mb-24 z-20 flex flex-col items-center lg:items-end">
+              {/* Unmistakable Interactive Callout Pill */}
+              <div className="self-center lg:self-end mb-3 inline-flex items-center gap-2 rounded-full bg-[#004C3D] text-[#DCFFD3] px-4 py-1.5 text-xs font-extrabold shadow-md ring-2 ring-[#DCFFD3]">
+                <MousePointerClick className="w-3.5 h-3.5 shrink-0 animate-bounce" />
+                {heroOrderState === 'pending'
+                  ? 'Interactive Preview — Tap a WhatsApp button below'
+                  : 'Live Sync Active — Try the other button or Reset'}
+              </div>
+
               {/* Floating Shared Inbox Sync Pill (Zero Heavy Outer Box!) */}
               <div className="self-start lg:-ml-10 mb-4 rounded-2xl bg-white/95 backdrop-blur-md border border-black/10 px-4 py-3 shadow-[0_20px_50px_-15px_rgba(0,76,61,0.22)] flex items-center gap-3.5 transition-all">
                 <div className="w-10 h-10 rounded-full bg-[#004C3D] text-[#DCFFD3] flex items-center justify-center shrink-0">
@@ -318,8 +334,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                           : 'Paid ₹1,449 via Razorpay UPI'}
                       </div>
                     ) : (
-                      <p className="text-[11px] text-center text-neutral-500 font-medium pt-0.5">
-                        Tap either button above to test live headline & inbox sync
+                      <p className="text-[11px] text-center text-neutral-600 font-semibold pt-0.5">
+                        Try it as your customer — tap either button above to watch your team inbox update
                       </p>
                     )}
                   </div>
@@ -747,7 +763,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="flex items-center justify-between rounded-2xl bg-white/10 border border-white/15 p-4">
                       <span className="flex items-center gap-2.5 font-semibold">
                         <PhoneCall className="w-4 h-4 text-[#DCFFD3]" />
-                        MyCallGenie Missed Call Captured
+                        MyCallGenie (AI Receptionist) Captured Missed Call
                       </span>
                       <span className="text-[#DCFFD3] font-bold">Slot Booked</span>
                     </div>

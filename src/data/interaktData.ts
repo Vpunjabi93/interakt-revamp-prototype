@@ -148,25 +148,33 @@ export function calculateTCO(agents: number, monthlyMarketingMsgs: number) {
   const interaktBase = 2799;
   const interaktSeatExtra = 0;
   const interaktMsgRate = monthlyMarketingMsgs >= 250000 ? 0.863 : 0.95;
-  const interaktTotal = Math.round(interaktBase + interaktSeatExtra + monthlyMarketingMsgs * interaktMsgRate);
+  const interaktMsgCost = Math.round(monthlyMarketingMsgs * interaktMsgRate);
+  const interaktTotal = Math.round(interaktBase + interaktSeatExtra + interaktMsgCost);
 
   const aisensyBase = 3200;
   const aisensyExtraSeats = Math.max(0, agents - 5) * 750;
   const aisensyMsgRate = 1.09;
-  const aisensyTotal = Math.round(aisensyBase + aisensyExtraSeats + monthlyMarketingMsgs * aisensyMsgRate);
+  const aisensyMsgCost = Math.round(monthlyMarketingMsgs * aisensyMsgRate);
+  const aisensyTotal = Math.round(aisensyBase + aisensyExtraSeats + aisensyMsgCost);
 
   const watiBase = 6499;
   const watiExtraSeats = Math.max(0, agents - 5) * 1299;
   const watiMsgRate = 1.03;
-  const watiTotal = Math.round(watiBase + watiExtraSeats + monthlyMarketingMsgs * watiMsgRate);
+  const watiMsgCost = Math.round(monthlyMarketingMsgs * watiMsgRate);
+  const watiTotal = Math.round(watiBase + watiExtraSeats + watiMsgCost);
 
   const savingsVsAiSensyYr = Math.max(0, (aisensyTotal - interaktTotal) * 12);
   const savingsVsWatiYr = Math.max(0, (watiTotal - interaktTotal) * 12);
   const enterpriseMarkupSavedMo = Math.round(monthlyMarketingMsgs * (0.95 - 0.863));
 
   return {
+    interaktBase,
+    interaktMsgRate,
+    interaktMsgCost,
     interaktTotal,
+    aisensyMsgCost,
     aisensyTotal,
+    watiMsgCost,
     watiTotal,
     aisensyExtraSeats,
     watiExtraSeats,

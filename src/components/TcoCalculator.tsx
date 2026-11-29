@@ -182,16 +182,25 @@ export const TcoCalculator: React.FC<TcoCalculatorProps> = ({
             <div className="lg:col-span-7 space-y-7">
               {/* Bar 1: Interakt */}
               <div className="space-y-2">
-                <div className="flex items-baseline justify-between text-sm sm:text-base">
+                <div className="flex items-baseline justify-between gap-2 text-sm sm:text-base">
                   <span className="font-bold flex items-center gap-2">
                     <CheckCircle2
-                      className={`w-4 h-4 ${isEnt ? 'text-[#DCFFD3]' : 'text-[#05A68B]'}`}
+                      className={`w-4 h-4 shrink-0 ${isEnt ? 'text-[#DCFFD3]' : 'text-[#05A68B]'}`}
                     />
                     Interakt {isEnt ? 'Enterprise (0% Markup)' : 'Growth (₹0 Extra Seats)'}
                   </span>
-                  <span className="font-display font-extrabold text-xl tabular-nums">
+                  <span className="font-display font-extrabold text-xl tabular-nums shrink-0">
                     ~₹{tco.interaktTotal.toLocaleString('en-IN')}/mo
                   </span>
+                </div>
+                <div
+                  className={`text-xs tabular-nums ${
+                    isEnt ? 'text-[#DCFFD3]/85' : 'text-neutral-600'
+                  }`}
+                >
+                  {isEnt
+                    ? `Includes ₹${tco.interaktBase.toLocaleString('en-IN')} platform baseline + ~₹${tco.interaktMsgCost.toLocaleString('en-IN')} direct Meta pass-through (${(messages / 1000).toFixed(0)}K msgs × ₹0.863 · 0% markup)`
+                    : `Includes ₹${tco.interaktBase.toLocaleString('en-IN')}/mo Interakt plan + ~₹${tco.interaktMsgCost.toLocaleString('en-IN')} WhatsApp messages (${(messages / 1000).toFixed(0)}K × ~₹0.95) · ₹0 extra seats`}
                 </div>
                 <div
                   className={`h-3.5 w-full rounded-full overflow-hidden ${
@@ -266,9 +275,10 @@ export const TcoCalculator: React.FC<TcoCalculatorProps> = ({
                   isEnt ? 'border-white/15 text-white/65' : 'border-black/10 text-neutral-500'
                 }`}
               >
-                Modeled on published 2026 India monthly plans and India marketing template rates;
-                Meta official base per-message fees (₹0.863 marketing / ₹0.115 utility) and 18% GST
-                apply separately across all official BSPs.
+                Totals above already include both monthly software subscription + estimated India
+                marketing message charges (Meta's ₹0.863 base fee is already built into each
+                provider's per-message rate). Utility alerts (₹0.115) and 18% GST apply separately
+                across all official WhatsApp partners.
               </p>
             </div>
           </div>
@@ -398,6 +408,12 @@ export const TcoCalculator: React.FC<TcoCalculatorProps> = ({
                   ~₹{tco.interaktTotal.toLocaleString('en-IN')}/mo
                 </span>
               </div>
+              <div className="text-[11px] text-neutral-600 tabular-nums">
+                ₹{tco.interaktBase.toLocaleString('en-IN')} plan + ~₹
+                {tco.interaktMsgCost.toLocaleString('en-IN')} WhatsApp messages (
+                {(messages / 1000).toFixed(0)}K ×{' '}
+                {tco.isEnterpriseRecommended ? '₹0.863' : '~₹0.95'}) · ₹0 extra seats
+              </div>
               <div className="h-3 w-full bg-neutral-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[#05A68B] rounded-full transition-all duration-300"
@@ -435,6 +451,12 @@ export const TcoCalculator: React.FC<TcoCalculatorProps> = ({
                 />
               </div>
             </div>
+
+            <p className="text-[11px] text-neutral-500 pt-1">
+              Totals above include both monthly platform plan + estimated India marketing messages
+              (Meta base fees already included). 18% GST applies separately across all official
+              WhatsApp partners.
+            </p>
           </div>
 
           {tco.isEnterpriseRecommended ? (

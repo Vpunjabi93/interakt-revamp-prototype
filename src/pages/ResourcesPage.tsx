@@ -47,7 +47,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onNavigate, onSele
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-brand-800">
-              Free Tools · Audited 2026 Comparisons · Fact-Family Guides
+              Free Tools · Audited 2026 Comparisons · Implementation Guides
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-950">
               WhatsApp CRM Playbooks, Free Calculators & Honest Platform Comparisons
@@ -114,7 +114,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onNavigate, onSele
                 <div className="flex items-center justify-between">
                   <h3 className="font-display font-bold text-lg text-slate-950 flex items-center gap-2">
                     <Calculator className="w-5 h-5 text-brand-800" />
-                    Indian D2C COD RTO Loss Estimator
+                    Indian D2C COD Return (RTO) Loss Estimator
                   </h3>
                   <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
                     Interactive
@@ -350,12 +350,12 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onNavigate, onSele
           </section>
         )}
 
-        {/* Section 4: Featured Fact-Family Guides (with 16:9 Visual Covers) + Case Studies */}
+        {/* Section 4: Featured Guides (with 16:9 Visual Covers) + Case Studies */}
         {(filter === 'all' || filter === 'guides') && (
           <section className="space-y-8">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-brand-800 mb-1">
-                AEO & Search Authority Playbooks
+                Practical Setup & Pricing Playbooks
               </div>
               <h2 className="font-display text-3xl font-extrabold text-slate-950">
                 Featured Implementation Guides
@@ -415,8 +415,8 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onNavigate, onSele
                       2026 India Meta Per-Message Pricing Breakdown
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Audited guide to Meta base rates vs. BSP markups, free 24-hour service
-                      windows, and how Enterprise eliminates template markups.
+                      Audited guide to Meta base rates vs. WhatsApp partner markups, free 24-hour
+                      service windows, and how Enterprise eliminates template markups.
                     </p>
                   </div>
                 </div>
