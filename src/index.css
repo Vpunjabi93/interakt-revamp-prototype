@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   INTERAKT — AWWWARDS UN-BOXED EDITORIAL + POMELLI BRAND BOOK
+   - Deep Teal:       #05A68B (Primary Action Accent)
+   - Brunswick Green: #004C3D (Deep Anchor / Atmospheric Orbital Scenes & Footer)
+   - Pastel Sage:     #DCFFD3 (Soft Highlight / Live Pill & Enterprise Accent)
+   - Pure White:      #FFFFFF (Open Editorial Ground)
+   - Jet Black:       #000000 (Monumental Display Ink)
+   ============================================================================ */
+@theme {
+  --font-sans: "Proxima Nova", "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Proxima Nova", "Montserrat", "Nunito Sans", system-ui, sans-serif;
+
+  --color-brand-950: #002921;
+  --color-brand-900: #004c3d;
+  --color-brand-800: #004c3d;
+  --color-brand-700: #048670;
+  --color-brand-600: #05a68b;
+  --color-brand-500: #05a68b;
+  --color-brand-200: #b8f5aa;
+  --color-brand-100: #dcffd3;
+  --color-brand-50: #f2ffef;
+
+  --color-emerald-950: #002921;
+  --color-emerald-900: #004c3d;
+  --color-emerald-800: #004c3d;
+  --color-emerald-700: #048670;
+  --color-emerald-600: #05a68b;
+  --color-emerald-500: #05a68b;
+  --color-emerald-400: #29c7aa;
+  --color-emerald-300: #7ae5c8;
+  --color-emerald-200: #b6f0c9;
+  --color-emerald-100: #dcffd3;
+  --color-emerald-50: #f2ffef;
+
+  --color-slate-950: #000000;
+  --color-slate-900: #0d1413;
+  --color-slate-50: #f8faf9;
+}
+
+:root {
+  --interakt-teal: #05a68b;
+  --interakt-brunswick: #004c3d;
+  --interakt-sage: #dcffd3;
+  --interakt-white: #ffffff;
+  --interakt-black: #000000;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #05a68b;
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Magnetic Editorial Pill Buttons (No heavy cartoon shadows — refined spring craft) */
+.btn-editorial-primary {
+  background-color: #05a68b;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 10px 28px -8px rgba(5, 166, 139, 0.45);
+  transition: transform 280ms var(--ease-expo), background-color 220ms ease, box-shadow 280ms var(--ease-expo);
+}
+
+.btn-editorial-primary:hover {
+  background-color: #004c3d;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -10px rgba(0, 76, 61, 0.45);
+}
+
+.btn-editorial-secondary {
+  background-color: transparent;
+  color: #000000;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
+  border-radius: 9999px;
+  transition: transform 280ms var(--ease-expo), border-color 220ms ease, background-color 220ms ease;
+}
+
+.btn-editorial-secondary:hover {
+  border-color: #000000;
+  background-color: #dcffd3;
+  transform: translateY(-2px);
+}
+
+/* Keep legacy class aliases clean for secondary pages */
+.btn-tactile-primary {
+  background-color: #05a68b;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px -8px rgba(5, 166, 139, 0.4);
+  transition: transform 260ms var(--ease-expo), background-color 200ms ease;
+}
+.btn-tactile-primary:hover {
+  background-color: #004c3d;
+  transform: translateY(-1.5px);
+}
+
+.btn-tactile-secondary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+  transition: transform 260ms var(--ease-expo), border-color 200ms ease, background-color 200ms ease;
+}
+.btn-tactile-secondary:hover {
+  border-color: #000000;
+  background-color: #f2ffef;
+  transform: translateY(-1.5px);
+}
+
+/* Edge-to-Edge Smooth Full-Color Logo Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle Pomelli Cover (p.1) Atmospheric Orbital Ambient Glow */
+.pomelli-orbital-bg {
+  background:
+    radial-gradient(60% 70% at 82% 24%, rgba(5, 166, 139, 0.26) 0%, rgba(5, 166, 139, 0) 68%),
+    radial-gradient(45% 55% at 18% 85%, rgba(220, 255, 211, 0.14) 0%, rgba(220, 255, 211, 0) 70%),
+    linear-gradient(155deg, #004c3d 0%, #002921 100%);
+}
+
+/* Sleek Frameless Precision Range Slider */
+input[type="range"].interakt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0, 76, 61, 0.18);
+  outline: none;
+}
+
+input[type="range"].interakt-slider-dark {
+  background: rgba(220, 255, 211, 0.25);
+}
+
+input[type="range"].interakt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #05a68b;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 76, 61, 0.35);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-expo), background-color 160ms ease;
+}
+
+input[type="range"].interakt-slider-dark::-webkit-slider-thumb {
+  background: #dcffd3;
+  border: 3px solid #004c3d;
+  box-shadow: 0 4px 16px rgba(220, 255, 211, 0.35);
+}
+
+input[type="range"].interakt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
